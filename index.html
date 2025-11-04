@@ -1,19 +1,39 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width">
-    <title>repl.it</title>
-  </head>
-  <body>
-    <div>
-      <button id="example">example</button>
-      <button id="cw1">cw1</button>
-      <button id="cw2">cw2</button>
-      <button id="cw3">cw3</button>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wyszukiwarka Krajów wg Stolicy</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+<div id="container">
+    <h1>🌍 Wyszukiwarka Krajów wg Stolicy</h1>
+
+    <div id="search-form">
+        <input type="text" id="capital-input" placeholder="Wpisz nazwę stolicy (np. Warsaw)" autofocus>
+        <button id="search-button">Szukaj</button>
     </div>
-    <div id="answer">
-    </div>
-    <script src="script.js"></script>
-  </body>
+
+    <p id="message"></p>
+
+    <table id="results-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Capital</th>
+                <th>Population</th>
+                <th>Region</th>
+                <th>Subregion</th>
+            </tr>
+        </thead>
+        <tbody id="table-body">
+            </tbody>
+    </table>
+</div>
+
+<script src="script.js"></script>
+
+</body>
 </html>

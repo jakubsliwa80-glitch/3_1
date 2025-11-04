@@ -1,29 +1,53 @@
-(function () {
-  const example = document.getElementById('example')
-  const cw1 = document.getElementById('cw1')
-  const cw2 = document.getElementById('cw2')
-  const cw3 = document.getElementById('cw3')
-  const answer = document.getElementById('answer')
+const API_URL = 'https://restcountries.com/v3.1/capital/';
 
-  example.addEventListener("click", function () {
-    fetch('https://jsonplaceholder.typicode.com/posts')
-      .then(response => response.json())
-      .then(array => {
-        console.log(array)
-        answer.innerHTML = JSON.stringify(array);
-      })
-  })
+const searchCountry = async () => {
+  const capital = document.getElementById('capital-input').value.trim();
+  const tableBody = document.getElementById('table-body');
+  const message = document.getElementById('message');
 
-  cw1.addEventListener("click", function () {
-    //TODO
-  })
+  tableBody.innerHTML = '';
+  message.textContent = '';
 
-  cw2.addEventListener("click", function () {
-    //TODO
-  })
+  if (capital === '') {
+    message.textContent = 'Proszę wpisać nazwę stolicy.';
+    return;
+  }
 
-  cw3.addEventListener("click", function () {
-    //TODO
-  })
+  const url = `${API_URL}${capital}`
 
-})();
+  try {
+
+    const response = await fetch(url);
+    const data = await response.json();
+
+    
+    if (!Array.isArray(data) || data.length === 0) {
+      message.textContent = 'Nie znaleziono kraju o podanej stolicy.';
+      return;
+    }
+
+    data.forEach(country => {
+      
+      const name = country.name.common || 'N/A';
+      
+      const capitalName = country.capital ? country.capital.join(', ') : 'N/A';
+      const population = country.population ? country.population.toLocaleString() : 'N/A';
+      const region = country.region || 'N/A';
+      const subregion = country.subregion || 'N/A';
+
+      const row = tableBody.insertRow();
+
+      row.insertCell().textContent = name;
+      row.insertCell().textContent = capitalName;
+      row.insertCell().textContent = population;
+      row.insertCell().textContent = region;
+      row.insertCell().textContent = subregion;
+    });
+
+  } catch (e) {
+    console.error(e);
+    message.textContent = 'Wystąpił błąd podczas pobierania danych. Spróbuj ponownie później.';
+  }
+}
+
+document.getElementById('search-button').addEventListener('click', searchCountry);
